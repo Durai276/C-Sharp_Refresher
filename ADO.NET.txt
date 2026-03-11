@@ -1,0 +1,103 @@
+ADO.NET
+
+1. What is ADO.NET?
+ADO.NET is Microsoft’s data access technology in the .NET Framework.
+
+It provides classes to connect applications to data sources like SQL Server, Oracle, MySQL, XML.
+
+Supports both connected mode (live connection to DB) and disconnected mode (working with cached data in memory).
+
+2. Why we need ADO.NET?
+To interact with databases in a structured way.
+
+Offers scalability (disconnected datasets reduce load on DB).
+
+Provides security (parameterized queries prevent SQL injection).
+
+Enables interoperability with multiple data sources.
+
+3. Various Connection Architectures
+Connected Architecture: Uses Connection + Command + DataReader. Fast, lightweight, but requires constant DB connection.
+
+Disconnected Architecture: Uses DataAdapter + DataSet + DataTable. Data is fetched once and stored in memory, allowing offline manipulation.
+
+4. ADO.NET and its Class Library
+Core classes are in System.Data namespace.
+
+Providers like System.Data.SqlClient (SQL Server), System.Data.OleDb (Access/Excel), System.Data.OracleClient (Oracle).
+
+5. Connection Class
+Represents a connection to a database.
+
+Example:
+
+csharp
+SqlConnection conn = new SqlConnection("connection string");
+conn.Open();
+Manages opening/closing connections.
+
+6. Command Class
+Executes SQL queries or stored procedures.
+
+Example:
+
+csharp
+SqlCommand cmd = new SqlCommand("SELECT * FROM Students", conn);
+SqlDataReader reader = cmd.ExecuteReader();
+7. DataReader Class
+Provides fast, forward-only, read-only access to data.
+
+Best for performance when you just need to read data sequentially.
+
+8. DataAdapter Class
+Acts as a bridge between DB and DataSet.
+
+Handles SELECT, INSERT, UPDATE, DELETE commands.
+
+Example:
+
+csharp
+SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM Students", conn);
+DataSet ds = new DataSet();
+da.Fill(ds);
+9. DataSet Class
+Represents an in-memory cache of data.
+
+Can hold multiple tables and relationships.
+
+Disconnected from DB, so changes can be made offline.
+
+10. DataTable Class
+Represents a single table of data inside a DataSet.
+
+Supports rows, columns, constraints, and relations.
+
+11. How to Connect to a Database using ADO.NET?
+Steps:
+
+Create a SqlConnection with a connection string.
+
+Open the connection.
+
+Use SqlCommand to execute queries.
+
+Close the connection.
+
+12. How to Retrieve and Modify Data in Database using ADO.NET?
+Retrieve: Use DataReader (fast) or DataAdapter + DataSet (offline).
+
+Modify: Use Command with INSERT, UPDATE, DELETE queries.
+
+Example:
+
+csharp
+SqlCommand cmd = new SqlCommand("UPDATE Students SET Name='John' WHERE Id=1", conn);
+cmd.ExecuteNonQuery();
+📊 Quick Comparison Table
+Class	Purpose	Mode
+Connection	Open/close DB connection	Both
+Command	Execute SQL queries	Both
+DataReader	Fast, forward-only read	Connected
+DataAdapter	Bridge between DB & DataSet	Disconnected
+DataSet	In-memory cache of data	Disconnected
+DataTable	Represents a single table	Disconnected
